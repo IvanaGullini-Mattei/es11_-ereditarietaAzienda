@@ -18,14 +18,47 @@ public class App {
      * @throws IOException In caso di errore durante la lettura dallo stream di input.
      */
     public static void main(String[] args) throws IOException {
-        String titoloProgetto = "Esercitazione Java 25 - 4ª ITT";
+        String titoloProgetto = "Azienda - 4ª D";
         stampaIntestazione(titoloProgetto);
 
         // Oggetto per la lettura dell'input da tastiera (es. String s = tastiera.readLine();)
         BufferedReader tastiera = new BufferedReader(new InputStreamReader(System.in));
 
         // TODO: Inserisci qui il codice dell'esercizio
-        
+         String nomeAzienda = Utility.leggiStringa("Inserisci la denominazione dell'azienda: ");
+        Azienda azienda = new Azienda(nomeAzienda);
+
+        String[] opzioniPrincipali = {
+            "Assumi dipendente",
+            "Vedi dipendenti",
+            "Gestione stipendi",
+            "Cerca dipendente per matricola"
+        };
+
+        int scelta;
+        do {
+            scelta = Utility.mostraMenu("GESTIONE ORGANICO: " + azienda.getDenominazione(),"Fine", opzioniPrincipali );
+
+            switch (scelta) {
+                case 1:
+                    gestisciAssunzione(azienda);
+                    break;
+                case 2:
+                    azienda.visualizzaDipendenti();
+                    break;
+                case 3:
+                    azienda.stampaStipendiPerCategoria();
+                    break;
+                case 4:
+                    gestisciRicerca(azienda);
+                    break;
+                case 0:
+                    System.out.println("Chiusura programma. Arrivederci!");
+                    break;
+                default:
+                    System.out.println("Opzione non valida. Scegli un numero tra 0 e " + opzioniPrincipali.length + ".");
+            }
+        } while (scelta != 0);
     }
 
     /**
@@ -37,5 +70,77 @@ public class App {
         System.out.println("=========================================");
         System.out.println("===   " + titolo );
         System.out.println("=========================================");
+    }
+     private static void gestisciAssunzione(Azienda azienda) {
+        Dipendente nuovo = null;
+
+        String[] categorie = {
+            "Dirigente",
+            "Rappresentante",
+            "Operaio",
+            "Operaio Specializzato"
+        };
+
+        String matricola = Utility.leggiStringa("Matricola: ");
+
+        if (azienda.ricerca(matricola) != -1) {
+            System.out.println("Errore: matricola '" + matricola + "' già presente in organico.");
+        } else {
+            String cognome = Utility.leggiStringa("Cognome: ");
+            String nome = Utility.leggiStringa("Nome: ");
+            String indirizzo = Utility.leggiStringa("Indirizzo: ");
+
+            int tipo;
+            do {
+                tipo = Utility.mostraMenu("SELEZIONA CATEGORIA DIPENDENTE", "Annulla", categorie);
+
+                switch (tipo) {
+                    case 0:
+                        System.out.println("Assunzione annullata.");
+                        break;
+                    case 1:
+                        double stip = Utility.leggiDouble("Stipendio settimanale (€): ");
+                        nuovo = new Dirigente(matricola, cognome, nome, indirizzo, stip);
+                        break;
+                    case 2:
+                        double sal = Utility.leggiDouble("Salario base mensile (€): ");
+                        double comm = Utility.leggiDouble("Importo singola commissione (€): ");
+                        int numComm = Utility.leggiIntero("Numero commissioni: ");
+                        nuovo = new Rappresentante(matricola, cognome, nome, indirizzo, sal, comm, numComm);
+                        break;
+                    case 3:
+                        double paga = Utility.leggiDouble("Paga oraria (€): ");
+                        int ore = Utility.leggiIntero("Ore settimanali: ");
+                        nuovo = new Operaio(matricola, cognome, nome, indirizzo, paga, ore);
+                        break;
+                    case 4:
+                        double pagaSpec = Utility.leggiDouble("Paga oraria (€): ");
+                        int oreSpec = Utility.leggiIntero("Ore settimanali: ");
+                        double indennita = Utility.leggiDouble("Indennità settimanale (€): ");
+                        nuovo = new OperaioSpecializzato(matricola, cognome, nome, indirizzo, pagaSpec, oreSpec, indennita);
+                        break;
+                    default:
+                        System.out.println("Scelta non valida. Inserisci un numero tra 0 e 4.");
+                        break;
+                }
+            } while (tipo < 0 || tipo > 4);
+
+            if (nuovo != null && azienda.assumi(nuovo)) {
+                System.out.println("Dipendente assunto correttamente!");
+            }
+        }
+    }
+    private static void gestisciRicerca(Azienda azienda) {
+        System.out.println("\n--- Ricerca Dipendente ---");
+        String matricola = Utility.leggiStringa("Inserisci la matricola da cercare: ");
+
+        int posizione = azienda.ricerca(matricola);
+
+        if (posizione != -1) {
+            System.out.println("Dipendente trovato in posizione " + (posizione + 1) + ":");
+            System.out.println(azienda.getDipendente(posizione).toString());
+        } else {
+            System.out.println("Nessun dipendente trovato con matricola: " + matricola);
+        }
     }
 }
