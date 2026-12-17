@@ -39,6 +39,10 @@ public class Azienda {
             if (organico[i].getMatricola().equalsIgnoreCase(d.getMatricola())) {
                 return i;
             }
+
+            /* if(d.equals(organico[i])){
+                return i;
+            } */
         }
         return -1;
     }

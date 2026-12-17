@@ -11,6 +11,10 @@ public abstract class Dipendente {
         this.indirizzo = indirizzo;
     }
 
+    public Dipendente() {
+
+    }
+
     public String getMatricola() { return matricola; }
     public void setMatricola(String matricola) { this.matricola = matricola; }
 

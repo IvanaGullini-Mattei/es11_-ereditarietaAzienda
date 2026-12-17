@@ -9,6 +9,10 @@ public class Operaio extends Dipendente {
         this.oreSettimanali = oreSettimanali;
     }
 
+    public Operaio() {
+
+    }
+
     public double getPagaOraria() { return pagaOraria; }
     public void setPagaOraria(double pagaOraria) { this.pagaOraria = pagaOraria; }
 

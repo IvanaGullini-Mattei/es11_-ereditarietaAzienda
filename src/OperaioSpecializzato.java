@@ -7,6 +7,10 @@ public class OperaioSpecializzato extends Operaio {
         this.indennita = indennita;
     }
 
+    public OperaioSpecializzato() {
+
+    }
+
     public double getIndennita() { return indennita; }
     public void setIndennita(double indennita) { this.indennita = indennita; }
 

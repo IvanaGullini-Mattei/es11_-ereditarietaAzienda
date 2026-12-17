@@ -11,6 +11,8 @@ import java.io.InputStreamReader;
  */
 public class App {
 
+    
+
     /**
      * Metodo principale (entry point) avviato dalla Java Virtual Machine.
      *
@@ -21,11 +23,16 @@ public class App {
         String titoloProgetto = "Azienda - 4ª D";
         stampaIntestazione(titoloProgetto);
 
-        // Oggetto per la lettura dell'input da tastiera (es. String s = tastiera.readLine();)
-        BufferedReader tastiera = new BufferedReader(new InputStreamReader(System.in));
+        
+        String[] categorie = {
+            "Dirigente",
+            "Rappresentante",
+            "Operaio",
+            "Operaio Specializzato"
+        };
 
-        // TODO: Inserisci qui il codice dell'esercizio
-         String nomeAzienda = Utility.leggiStringa("Inserisci la denominazione dell'azienda: ");
+
+        String nomeAzienda = Utility.leggiStringa("Inserisci la denominazione dell'azienda: ");
         Azienda azienda = new Azienda(nomeAzienda);
 
         String[] opzioniPrincipali = {
@@ -41,7 +48,7 @@ public class App {
 
             switch (scelta) {
                 case 1:
-                    gestisciAssunzione(azienda);
+                    gestisciAssunzione(azienda, categorie);
                     break;
                 case 2:
                     azienda.visualizzaDipendenti();
@@ -50,7 +57,7 @@ public class App {
                     azienda.stampaStipendiPerCategoria();
                     break;
                 case 4:
-                    gestisciRicerca(azienda);
+                    gestisciRicerca(azienda, categorie);
                     break;
                 case 0:
                     System.out.println("Chiusura programma. Arrivederci!");
@@ -71,15 +78,10 @@ public class App {
         System.out.println("===   " + titolo );
         System.out.println("=========================================");
     }
-     private static void gestisciAssunzione(Azienda azienda) {
+     private static void gestisciAssunzione(Azienda azienda, String[] categorie) {
         Dipendente nuovo = null;
 
-        String[] categorie = {
-            "Dirigente",
-            "Rappresentante",
-            "Operaio",
-            "Operaio Specializzato"
-        };
+        
 
         String matricola = Utility.leggiStringa("Matricola: ");
 
@@ -130,17 +132,53 @@ public class App {
             }
         }
     }
-    private static void gestisciRicerca(Azienda azienda) {
+    
+    private static void gestisciRicerca(Azienda azienda, String[] categorie) {
         System.out.println("\n--- Ricerca Dipendente ---");
         String matricola = Utility.leggiStringa("Inserisci la matricola da cercare: ");
 
         int posizione = azienda.ricerca(matricola);
-
         if (posizione != -1) {
             System.out.println("Dipendente trovato in posizione " + (posizione + 1) + ":");
             System.out.println(azienda.getDipendente(posizione).toString());
         } else {
             System.out.println("Nessun dipendente trovato con matricola: " + matricola);
         }
+
+        // ------------
+
+        int tipo = Utility.mostraMenu("SELEZIONA CATEGORIA DIPENDENTE", "Annulla", categorie);
+        Dipendente dip = creaDipendente(tipo);
+        dip.setMatricola(matricola);
+        azienda.ricerca(dip);
+    }
+
+    private static Dipendente creaDipendente(int tipo) {
+        Dipendente d = null;
+
+        switch (tipo) {
+            case 0:
+                System.out.println("Assunzione annullata.");
+                break;
+            case 1:
+                d = new Dirigente();
+                break;
+            case 2:
+                d = new Rappresentante();
+                break;
+            case 3:
+                d = new Operaio();
+                break;
+            case 4:
+                d = new OperaioSpecializzato();
+                break;
+            default:
+                System.out.println("Scelta non valida. Inserisci un numero tra 0 e 4.");
+                break;
+        }
+
+        return d;
+
+
     }
 }

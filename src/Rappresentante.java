@@ -11,6 +11,10 @@ public class Rappresentante extends Dipendente {
         this.numeroCommissioni = numeroCommissioni;
     }
 
+    public Rappresentante() {
+
+    }
+
     public double getSalario() { return salario; }
     public void setSalario(double salario) { this.salario = salario; }
 

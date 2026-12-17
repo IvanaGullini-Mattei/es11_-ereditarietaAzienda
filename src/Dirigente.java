@@ -6,6 +6,10 @@ public class Dirigente extends Dipendente {
         this.stipendioSettimanale = stipendioSettimanale;
     }
 
+    public Dirigente() {
+
+    }
+
     public double getStipendioSettimanale() { return stipendioSettimanale; }
     public void setStipendioSettimanale(double stipendioSettimanale) {
         this.stipendioSettimanale = stipendioSettimanale;
